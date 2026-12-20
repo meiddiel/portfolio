@@ -1,0 +1,266 @@
+:root {
+  --blanc: #ffffff;
+  --encre: #16233f;
+  --gris: #5b6475;
+  --trait: #e2e4ea;
+  --fond: #f3f4f6;
+  --jaune: #f8d90f;
+  --bleu: #2443c8;
+
+  --police: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --largeur: 1180px;
+  --marge: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--encre);
+  background: var(--blanc);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; border-radius: 4px; }
+
+.visuellement-cache {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.evitement {
+  position: absolute; left: 1rem; top: -4rem; z-index: 20;
+  background: var(--encre); color: var(--blanc); padding: .6rem 1rem; border-radius: 6px;
+}
+.evitement:focus { top: 1rem; }
+
+/* ── Boutons et liens ───────────────────────────── */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 1.4rem;
+  font: 600 1rem/1 var(--police);
+  text-decoration: none; border-radius: 999px;
+  background: var(--encre); color: var(--blanc);
+  border: 2px solid var(--encre);
+  transition: background-color .2s, color .2s;
+}
+.bouton:hover { background: var(--bleu); border-color: var(--bleu); }
+.bouton-ligne { background: transparent; color: var(--encre); }
+.bouton-ligne:hover { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
+.bouton-petit { min-height: 40px; padding: 0 1.1rem; font-size: .95rem; }
+.bouton-jaune { background: var(--jaune); border-color: var(--jaune); color: var(--encre); }
+.bouton-jaune:hover { background: var(--blanc); border-color: var(--blanc); }
+.bouton-ligne-clair { background: transparent; border-color: rgb(255 255 255 / .45); color: var(--blanc); }
+.bouton-ligne-clair:hover { background: var(--blanc); border-color: var(--blanc); color: var(--encre); }
+
+.lien {
+  font-weight: 600; color: var(--bleu);
+  text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px;
+}
+.lien:hover { color: var(--encre); }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ── En-tête ───────────────────────────────────── */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .9rem var(--marge);
+  background: rgb(255 255 255 / .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--trait);
+}
+.logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; text-decoration: none; }
+.entete nav { display: flex; align-items: center; gap: clamp(.75rem, 2.5vw, 2rem); }
+.entete nav a:not(.bouton) { text-decoration: none; font-weight: 500; color: var(--gris); }
+.entete nav a:not(.bouton):hover { color: var(--encre); }
+@media (max-width: 760px) {
+  .entete nav a:not(.bouton) { display: none; }
+}
+
+/* ── Hero ──────────────────────────────────────── */
+.hero {
+  max-width: var(--largeur); margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6.5rem) var(--marge) clamp(3rem, 6vw, 5rem);
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+}
+.hero-qui { color: var(--gris); font-weight: 500; margin-bottom: 1.25rem; }
+.hero h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  font-weight: 750; line-height: 1.02; letter-spacing: -.035em;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.hero-intro { margin: 1.75rem 0 2.25rem; max-width: 58ch; color: var(--gris); font-size: 1.15rem; }
+
+/* Le QR code : l'élément signature de la page */
+.qr {
+  background: var(--jaune);
+  border-radius: 28px;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: grid; gap: 1.5rem;
+}
+.qr-code { display: block; aspect-ratio: 1; width: 100%; }
+.qr-code svg { width: 100%; height: 100%; display: block; }
+.qr figcaption p:first-child { font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+.qr-note { font-size: .95rem; margin-top: .35rem; color: rgb(22 35 63 / .8); }
+.qr-bouton {
+  margin-top: 1rem;
+  font: 600 .95rem/1 var(--police); color: var(--encre);
+  background: transparent; border: 2px solid var(--encre); border-radius: 999px;
+  min-height: 40px; padding: 0 1rem; cursor: pointer;
+}
+.qr-bouton:hover { background: var(--encre); color: var(--jaune); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .qr { grid-template-columns: minmax(0, 180px) 1fr; align-items: center; }
+}
+@media (max-width: 460px) {
+  .qr { grid-template-columns: 1fr; }
+  .qr-code { max-width: 240px; }
+}
+
+/* ── Services ──────────────────────────────────── */
+.services {
+  max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge) clamp(4rem, 8vw, 6rem);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem;
+}
+.service { border-top: 3px solid var(--encre); padding-top: 1.25rem; }
+.service h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.01em; margin-bottom: .6rem; }
+.service p { color: var(--gris); }
+@media (max-width: 860px) { .services { grid-template-columns: 1fr; gap: 1.75rem; } }
+
+/* ── Sections ──────────────────────────────────── */
+.section { padding: clamp(4rem, 8vw, 6.5rem) var(--marge); }
+.section > * { max-width: var(--largeur); margin-left: auto; margin-right: auto; }
+.section-tete {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+  gap: 1.25rem 3rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+.section h2 {
+  font-size: clamp(2rem, 4.2vw, 3.3rem); font-weight: 750;
+  line-height: 1.05; letter-spacing: -.03em;
+}
+.section-intro { max-width: 52ch; color: var(--gris); font-size: 1.1rem; }
+
+#realisations { background: var(--fond); }
+
+.filtres { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filtres button {
+  font: 500 .95rem/1 var(--police); color: var(--encre);
+  min-height: 40px; padding: 0 1rem; border-radius: 999px;
+  background: var(--blanc); border: 1px solid var(--trait); cursor: pointer;
+}
+.filtres button:hover { border-color: var(--encre); }
+.filtres button[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
+
+/* ── Projets ───────────────────────────────────── */
+.projets { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.projet {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center;
+}
+.projet-client { color: var(--gris); font-weight: 500; margin-bottom: .4rem; }
+.projet h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -.02em; margin-bottom: .9rem; }
+.projet-texte > p:not(.projet-client) { max-width: 52ch; }
+.projet dl {
+  display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.25rem;
+  margin: 1.4rem 0; padding: 1rem 0; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait);
+  font-size: .97rem;
+}
+.projet dt { font-weight: 600; }
+.projet dd { color: var(--gris); }
+
+.capture { border-radius: 16px; overflow: hidden; }
+.capture-pc {
+  background: var(--blanc); border: 1px solid var(--trait);
+  box-shadow: 0 30px 60px -30px rgb(22 35 63 / .35);
+}
+.capture-barre { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--trait); }
+.capture-barre span { width: 10px; height: 10px; border-radius: 50%; background: var(--trait); }
+.capture-tel {
+  background: var(--encre); border-radius: 24px;
+  display: grid; place-items: center;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+.capture-tel img {
+  width: min(250px, 70%); aspect-ratio: 1 / 2; object-fit: cover; object-position: top;
+  border-radius: 26px; border: 7px solid #000;
+}
+@media (max-width: 860px) { .projet { grid-template-columns: 1fr; } }
+
+/* ── Réseaux sociaux ───────────────────────────── */
+.reseaux { background: var(--encre); color: var(--blanc); }
+.reseaux .section-intro { color: rgb(255 255 255 / .72); }
+.marques { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.marque { border-top: 3px solid var(--jaune); padding-top: 1.4rem; }
+.marque h3 { font-size: 1.6rem; letter-spacing: -.02em; }
+.marque-secteur { color: rgb(255 255 255 / .65); margin-bottom: 1rem; }
+.marque > p:last-of-type { color: rgb(255 255 255 / .85); max-width: 50ch; }
+.plateformes { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.plateformes li {
+  font-size: .9rem; font-weight: 600; padding: .3rem .75rem; border-radius: 999px;
+  background: rgb(255 255 255 / .1);
+}
+.chiffres { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
+.chiffres div { display: flex; flex-direction: column-reverse; }
+.chiffres dd { font-size: 2rem; font-weight: 750; color: var(--jaune); line-height: 1.1; }
+.chiffres dt { font-size: .9rem; color: rgb(255 255 255 / .7); }
+.exemples { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: 1.5rem; }
+.exemples img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+
+/* ── Parcours ──────────────────────────────────── */
+.etapes { counter-reset: etape; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.etapes li { counter-increment: etape; }
+.etapes li::before {
+  content: counter(etape);
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: 1rem;
+  border-radius: 50%; background: var(--jaune); font-weight: 750;
+}
+.etapes h3 { font-size: 1.15rem; line-height: 1.3; margin-bottom: .4rem; }
+.etapes p { color: var(--gris); font-size: 1rem; }
+@media (max-width: 960px) { .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .etapes { grid-template-columns: 1fr; } }
+
+.outils { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.outils h3 { font-size: 1.15rem; margin-bottom: 1rem; }
+.outils ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.outils li { border: 1px solid var(--trait); border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
+
+/* ── Contact ───────────────────────────────────── */
+.contact {
+  background: var(--encre); color: var(--blanc);
+  padding: clamp(4.5rem, 9vw, 7rem) var(--marge);
+  text-align: center;
+}
+.contact h2 {
+  font-size: clamp(2rem, 4.5vw, 3.6rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.05;
+  max-width: 20ch; margin: 0 auto 1.25rem; text-wrap: balance;
+}
+.contact > p { color: rgb(255 255 255 / .75); max-width: 46ch; margin: 0 auto 2rem; font-size: 1.1rem; }
+.contact .actions { justify-content: center; }
+.contact .contact-tel { margin-top: 1.75rem; font-size: 1rem; }
+.contact-tel a { color: var(--blanc); font-weight: 600; }
+
+.pied {
+  background: var(--encre); color: rgb(255 255 255 / .6);
+  border-top: 1px solid rgb(255 255 255 / .12);
+  padding: 1.5rem var(--marge); font-size: .95rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+}
+.pied ul { display: flex; gap: 1.25rem; }
+.pied a { color: var(--blanc); }
